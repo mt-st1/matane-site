@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>プライバシーポリシー | またね</title>
 <style>
-  :root { color-scheme: light; }
+  :root { color-scheme: light dark; }
   body {
     font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
     background: #FAF6F1; color: #33291F;
@@ -17,20 +17,31 @@
   .updated { color: #8A7B6C; font-size: 13px; }
   .lead { background: #F9E5DB; border-radius: 12px; padding: 14px 18px; }
   table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { border: 1px solid #EBE2D7; padding: 8px 10px; text-align: left; }
+  th, td { border: 1px solid #EBE2D7; padding: 8px 10px; text-align: left; vertical-align: top; }
   th { background: #F3EBE3; }
+  hr { border: none; border-top: 1px solid #EBE2D7; margin: 2.5em 0; }
   footer { margin-top: 3em; color: #8A7B6C; font-size: 13px; }
   a { color: #B04E2C; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1D1815; color: #F0E9E1; }
+    .lead { background: #3A2A22; }
+    th { background: #2A231D; }
+    th, td, hr { border-color: #3B322A; }
+    a { color: #E8A184; }
+  }
 </style>
 </head>
 <body>
-<h1>🍊 「またね」プライバシーポリシー</h1>
-<p class="updated">最終更新日: 2026年7月10日</p>
+<h1>「またね」プライバシーポリシー</h1>
+
+<p class="updated">最終更新日: 2026年7月27日</p>
 
 <p>「またね」(以下「本アプリ」)は、久しぶりに会う人との会話をおぼえておくための、個人向けメモアプリです。本アプリは「データを集めない」ことを設計の中心に置いています。</p>
 
 <h2>1. 収集する情報</h2>
+
 <p class="lead"><strong>本アプリは、利用者の個人情報および利用データを一切収集しません。</strong></p>
+
 <ul>
   <li>アカウント登録はありません</li>
   <li>あなたが登録した人物情報・会話メモ・写真・設定は、すべてお使いの端末の中にのみ保存されます</li>
@@ -39,6 +50,7 @@
 </ul>
 
 <h2>2. 端末内データの取り扱い</h2>
+
 <ul>
   <li>登録データは端末内のデータベースおよびアプリ専用領域に保存されます</li>
   <li>端末のOSバックアップ(iCloudバックアップ等)を有効にしている場合、OSの仕組みに従ってバックアップに含まれます。これは利用者自身のApple/Googleアカウントの管理下にあり、開発者はアクセスできません</li>
@@ -46,31 +58,66 @@
 </ul>
 
 <h2>3. 利用する端末機能と目的</h2>
+
 <table>
   <tr><th>機能</th><th>目的</th><th>備考</th></tr>
-  <tr><td>写真ライブラリ</td><td>人物・名刺写真の添付</td><td>選択した写真のみを端末内にコピーします</td></tr>
-  <tr><td>通知</td><td>誕生日・連絡時期のリマインド</td><td>すべて端末内で完結するローカル通知です</td></tr>
-  <tr><td>FaceID / Touch ID / パスコード</td><td>アプリロック</td><td>認証結果のみを利用します(生体情報はOSが管理し、アプリはアクセスできません)</td></tr>
+  <tr><td>写真ライブラリ</td><td>人物・名刺・会った記録の写真の添付</td><td>選択した写真のみを端末内にコピーします。ライブラリ全体を読み取ることはありません</td></tr>
+  <tr><td>連絡先</td><td>連絡先から人を追加する</td><td>あなたがOS標準の画面で選んだ1件の名前・電話番号・メールアドレスのみを読み取ります。連絡先への書き込みは行いません</td></tr>
+  <tr><td>位置情報(使用中のみ)</td><td>「会った場所」を地図から選ぶときに現在地を表示する</td><td>選んだ地点の緯度経度を記録に保存します。常時取得・バックグラウンド取得は行いません</td></tr>
+  <tr><td>通知</td><td>誕生日・連絡時期・月次まとめのリマインド</td><td>すべて端末内で完結するローカル通知です。通知の内容がサーバーを経由することはありません</td></tr>
+  <tr><td>FaceID / Touch ID</td><td>パスコードロックの解除(任意)</td><td>認証結果のみを利用し、生体情報にはアクセスできません(OSが管理)</td></tr>
+  <tr><td>キーチェーン(端末内の保護領域)</td><td>パスコードロックの保存</td><td>パスコードは元に戻せない形に変換して端末内にのみ保存します。開発者は知ることができません</td></tr>
 </table>
-<p>いずれも利用は任意で、許可しなくても基本機能は利用できます。</p>
 
-<h2>4. データの書き出し</h2>
-<p>設定画面から、登録データをJSONファイルとして書き出せます。書き出したファイルの保存先・共有先は利用者の操作によって決まります。共有先のサービスにおける取り扱いは、各サービスの規約に従います。</p>
+<p>いずれも利用は任意で、許可しなくても基本機能は利用できます。カメラ・マイクは使用しないため、権限を要求しません。</p>
 
-<h2>5. 第三者への提供</h2>
+<p><strong>パスコードロックについて</strong>: 「またね」専用の4桁パスコードを設定できます。開発者はこのパスコードを知ることも復旧することもできません。忘れた場合は、ロック画面の「パスコードを忘れた」から<strong>端末の FaceID / パスコードで本人確認したうえで設定し直せます</strong>。アプリを削除する必要はなく、データも失われません。</p>
+
+<h2>4. データの書き出しと復元</h2>
+
+<p>設定画面から、登録データを次の2つの形式で書き出せます。いずれも書き出しはあなたの操作によってのみ行われます。</p>
+
+<ul>
+  <li><strong>JSONファイル</strong>: 人物情報・会った記録・タグなどのテキストデータ</li>
+  <li><strong>ZIPファイル(フルバックアップ)</strong>: 上記のテキストデータに加えて、<strong>添付した写真の実体を含みます</strong></li>
+</ul>
+
+<p>書き出したファイルの保存先・共有先は利用者の操作によって決まります。共有先のサービス(iCloud Drive、メール、他のクラウドストレージ等)における取り扱いは、各サービスの規約に従います。<strong>写真を含むZIPを共有する際は、共有先が意図した相手・場所であることをご確認ください。</strong></p>
+
+<p>ZIPファイルからの復元は、復元前のデータをすべて置き換えます。復元は1つの処理としてまとめて行われ、途中で失敗した場合は復元前の状態に戻ります。</p>
+
+<h2>5. お問い合わせメールに含まれる情報</h2>
+
+<p>設定画面の「ご意見・ご要望」から、OS標準のメールアプリが開きます。調査のためにアプリのバージョンとOSの種類・バージョンが本文にあらかじめ入りますが、<strong>送信するかどうか、本文を残すかどうかはあなたが決められます</strong>。アプリがメールを自動送信することはありません。</p>
+
+<h2>6. 有料プラン(またね Pro)</h2>
+
+<p>有料プランを提供する場合、決済はApp Store / Google Playを通じて行われ、購入情報はプラットフォーム事業者が管理します。開発者が支払い情報を受け取ることはなく、あなたが登録した人物データが決済のために送信されることはありません。</p>
+
+<h2>7. 第三者への提供</h2>
+
 <p>本アプリはデータを収集していないため、第三者に提供することもありません。</p>
 
-<h2>6. お子様のプライバシー</h2>
+<h2>8. お子様のプライバシー</h2>
+
 <p>本アプリはすべての年齢の方にご利用いただけます。上記のとおり、いかなる利用者からも情報を収集しません。</p>
 
-<h2>7. 本ポリシーの変更</h2>
+<h2>9. 本ポリシーの変更</h2>
+
 <p>機能追加(例: 有料プランの導入)に伴い本ポリシーを変更する場合は、アプリ内およびこのページでお知らせします。データを収集する機能を追加する場合は、事前に明確な説明と同意の機会を設けます。</p>
 
-<h2>8. お問い合わせ</h2>
-<p>お問い合わせ先: <a href="mailto:matane.app@gmail.com">matane.app@gmail.com</a></p>
+<h2>10. お問い合わせ</h2>
 
-<footer>
-  <p><strong>Privacy Policy (English summary):</strong> "Matane" does not collect any personal data or usage data. All data you enter is stored only on your device. No account is required, no analytics or advertising SDKs are used, and nothing is transmitted to any server. Photo library, notifications, and biometric authentication are used only locally and only with your permission. Contact: matane.app@gmail.com</p>
-</footer>
+<p>本アプリおよび本ポリシーに関するお問い合わせ:</p>
+
+<ul>
+  <li>お問い合わせ先: matane.app@gmail.com</li>
+</ul>
+
+<hr>
+
+<p>Privacy Policy (English summary): "Matane" does not collect any personal data or usage data. All data you enter is stored only on your device. No account is required, no analytics or advertising SDKs are used, and nothing is transmitted to any server. Photo library, contacts, location (while in use), notifications, and biometric authentication are used only locally, only for the features described above, and only with your permission. The camera and microphone are never used. You can export your data as a JSON file or as a ZIP archive that also contains your attached photos; where those exported files go is entirely up to you. Contact: matane.app@gmail.com</p>
+
+<footer>© 2026 またね</footer>
 </body>
 </html>
